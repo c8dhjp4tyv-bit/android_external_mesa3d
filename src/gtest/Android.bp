@@ -31,3 +31,19 @@ cc_library_static {
         ":gtest_main_cc_impl",
     ],
 }
+
+cc_library_static {
+    name: "ps5radv_gtest",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "inc_src_gtest",
+    ],
+    srcs: [
+        ":ps5radv_gtest_fg",
+    ],
+}

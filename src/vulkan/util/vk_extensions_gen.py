@@ -102,7 +102,15 @@ const struct vk_instance_extension_table vk_android_allowed_instance_extensions 
 
 const struct vk_device_extension_table vk_android_allowed_device_extensions = {
 %for ext in device_extensions:
+%if ext.name in ('VK_KHR_video_queue', 'VK_KHR_video_decode_queue', 'VK_KHR_video_decode_h264'):
+#if defined(PROSPERO_RADV_VIDEO_TEST) && PROSPERO_RADV_VIDEO_TEST
+   .${ext.name[3:]} = true,
+#else
    .${ext.name[3:]} = ${ext.c_android_condition()},
+#endif
+%else:
+   .${ext.name[3:]} = ${ext.c_android_condition()},
+%endif
 %endfor
 };
 #endif

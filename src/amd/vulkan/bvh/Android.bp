@@ -1,0 +1,489 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+genrule {
+    name: "copy.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/copy.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "copy.comp",
+        "encode.h",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/copy.spv.h) $(location copy.comp) " +
+        "--depfile copy.spv.h.d --quiet '-P#extension " +
+        "GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "copy_blas_addrs_gfx12.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/copy_blas_addrs_gfx12.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "copy_blas_addrs_gfx12.comp",
+        "encode.h",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/copy_blas_addrs_gfx12.spv.h) $(location " +
+        "copy_blas_addrs_gfx12.comp) --depfile copy_blas_addrs_gfx12.spv.h.d " +
+        "--quiet '-P#extension GL_GOOGLE_include_directive : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int32 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_float16 : " +
+        "require' '-P#extension GL_EXT_scalar_block_layout : require' " +
+        "'-P#extension GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "encode.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/encode.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.comp",
+        "encode.h",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/encode.spv.h) $(location encode.comp) " +
+        "--depfile encode.spv.h.d --quiet '-P#extension " +
+        "GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "encode_gfx12.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/encode_gfx12.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "encode_gfx12.comp",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/encode_gfx12.spv.h) $(location " +
+        "encode_gfx12.comp) --depfile encode_gfx12.spv.h.d --quiet " +
+        "'-P#extension GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "encode_triangles_gfx12.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/encode_triangles_gfx12.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "encode_triangles_gfx12.comp",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/encode_triangles_gfx12.spv.h) $(location " +
+        "encode_triangles_gfx12.comp) --depfile encode_triangles_gfx12.spv.h.d " +
+        "--quiet '-P#extension GL_GOOGLE_include_directive : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int32 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require' " +
+        "'-P#extension GL_EXT_shader_explicit_arithmetic_types_float16 : " +
+        "require' '-P#extension GL_EXT_scalar_block_layout : require' " +
+        "'-P#extension GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "header.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/header.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "header.comp",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/header.spv.h) $(location header.comp) " +
+        "--depfile header.spv.h.d --quiet '-P#extension " +
+        "GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "radv_leaf.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/radv_leaf.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "leaf.comp",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/radv_leaf.spv.h) $(location leaf.comp) " +
+        "--depfile radv_leaf.spv.h.d --quiet '-P#extension " +
+        "GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "update.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/update.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "update.comp",
+        "update.h",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/update.spv.h) $(location update.comp) " +
+        "--depfile update.spv.h.d --quiet '-P#extension " +
+        "GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+genrule {
+    name: "update_gfx12.spv.h",
+    out: [
+        "src/amd/vulkan/bvh/update_gfx12.spv.h",
+    ],
+    srcs: [
+        ":bvh_includes",
+        ":ps5radv_vk_bvh_extra",
+        ":vk_bvh_includes",
+        ":ps5radv_amd_bvh_headers",
+        "build_helpers.h",
+        "build_interface.h",
+        "bvh.h",
+        "encode.h",
+        "update.h",
+        "update_gfx12.comp",
+    ],
+    tools: [
+        "glslangValidator",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+        "src/amd/vulkan/bvh",
+    ],
+    cmd: "$(location glslangValidator) -V -Iexternal/mesa3d/src/amd/vulkan/bvh " +
+        "-Iexternal/mesa3d/src/vulkan/runtime/bvh " +
+        "-Iexternal/mesa3d/src/compiler/spirv --target-env spirv1.5 -x -o " +
+        "$(location src/amd/vulkan/bvh/update_gfx12.spv.h) $(location " +
+        "update_gfx12.comp) --depfile update_gfx12.spv.h.d --quiet " +
+        "'-P#extension GL_GOOGLE_include_directive : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int8 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int16 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int32 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_int64 : require' '-P#extension " +
+        "GL_EXT_shader_explicit_arithmetic_types_float16 : require' " +
+        "'-P#extension GL_EXT_scalar_block_layout : require' '-P#extension " +
+        "GL_EXT_buffer_reference : require' '-P#extension " +
+        "GL_EXT_buffer_reference2 : require' '-P#extension " +
+        "GL_KHR_memory_scope_semantics : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_arithmetic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_basic : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_shuffle : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_ballot : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_clustered : require' '-P#extension " +
+        "GL_KHR_shader_subgroup_vote : require' '-P#extension " +
+        "GL_EXT_shader_atomic_int64 : require' '-P#extension " +
+        "GL_EXT_spirv_intrinsics : require'",
+}
+
+cc_library_headers {
+    name: "inc_src_amd_vulkan_bvh",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+filegroup {
+    name: "ps5radv_amd_bvh_headers",
+    srcs: [
+        "*.h",
+    ],
+}

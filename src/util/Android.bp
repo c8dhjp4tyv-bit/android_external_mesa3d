@@ -485,3 +485,420 @@ cc_library_static {
         default: [],
     }),
 }
+
+python_binary_host {
+    name: "ps5radv_driconf_static_py_binary",
+    main: "driconf_static.py",
+    srcs: [
+        "driconf_static.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "ps5radv_format_srgb_py_binary",
+    main: "format_srgb.py",
+    srcs: [
+        "format_srgb.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "ps5radv_process_shader_stats_py_binary",
+    main: "process_shader_stats.py",
+    srcs: [
+        "process_shader_stats.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+genrule {
+    name: "ps5radv_driconf_static.h",
+    out: [
+        "src/util/driconf_static.h",
+    ],
+    srcs: [
+        "00-mesa-defaults.conf",
+        "00-radv-defaults.conf",
+    ],
+    tools: [
+        "ps5radv_driconf_static_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/util",
+    ],
+    cmd: "$(location ps5radv_driconf_static_py_binary) $(location " +
+        "00-mesa-defaults.conf) $(location 00-radv-defaults.conf) $(location " +
+        "src/util/driconf_static.h)",
+}
+
+genrule {
+    name: "ps5radv_format_srgb",
+    out: [
+        "format_srgb.c",
+    ],
+    tools: [
+        "ps5radv_format_srgb_py_binary",
+    ],
+    cmd: "$(location ps5radv_format_srgb_py_binary) > $(location format_srgb.c)",
+}
+
+genrule {
+    name: "ps5radv_shader_stats.h",
+    out: [
+        "src/util/shader_stats.h",
+    ],
+    srcs: [
+        "shader_stats.rnc",
+        "shader_stats.xml",
+    ],
+    tools: [
+        "ps5radv_process_shader_stats_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/util",
+    ],
+    cmd: "$(location ps5radv_process_shader_stats_py_binary) $(location " +
+        "shader_stats.rnc) $(location shader_stats.xml) > $(location " +
+        "src/util/shader_stats.h)",
+}
+
+cc_defaults {
+    name: "mesa_util_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "mesa_util_clflush_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "mesa_util_clflushopt_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "mesa_util_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "mesa_util_simd_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "parson_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_c_xmlconfig_arg",
+    vendor: true,
+    cflags: [
+        "-DWITH_XMLCONFIG=0",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_xmlconfig_c_flags",
+    vendor: true,
+    cflags: [
+        "-DDATADIR=\"/usr/local/share\"",
+        "-DSYSCONFDIR=\"/usr/local/etc\"",
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_xmlconfig_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_mesa_util",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "mesa_util_c_flags",
+        "mesa_util_cpp_flags",
+        "ps5radv__trial_msvc",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "inc_src_util",
+        "inc_src_util_perf",
+        "inc_src_util_sha1",
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+        "ps5radv_u_format_pack.h",
+    ],
+    srcs: [
+        ":files_mesa_format",
+        ":files_mesa_util",
+        ":ps5radv_format_srgb",
+        ":ps5radv_u_format_table.c",
+        "anon_file.c",
+        "bitscan.c",
+        "blob.c",
+        "build_id.c",
+        "cnd_monotonic.c",
+        "compress.c",
+        "crc32.c",
+        "dag.c",
+        "disk_cache.c",
+        "disk_cache_os.c",
+        "double.c",
+        "fast_idiv_by_const.c",
+        "float8.c",
+        "fossilize_db.c",
+        "futex.c",
+        "half_float.c",
+        "hash_table.c",
+        "helpers.c",
+        "log.c",
+        "lut.c",
+        "memstream.c",
+        "mesa-blake3.c",
+        "mesa-sha1.c",
+        "mesa_cache_db.c",
+        "mesa_cache_db_multipart.c",
+        "os_file.c",
+        "os_file_notify.c",
+        "os_memory_fd.c",
+        "os_misc.c",
+        "os_socket.c",
+        "os_time.c",
+        "pb_slab.c",
+        "ralloc.c",
+        "rand_xor.c",
+        "range_minimum_query.c",
+        "rb_tree.c",
+        "register_allocate.c",
+        "rgtc.c",
+        "rwlock.c",
+        "set.c",
+        "simple_mtx.c",
+        "slab.c",
+        "softfloat.c",
+        "sparse_array.c",
+        "string_buffer.c",
+        "strndup.c",
+        "strtod.c",
+        "texcompress_astc.cpp",
+        "texcompress_astc_luts.cpp",
+        "texcompress_astc_luts_wrap.cpp",
+        "thread_sched.c",
+        "u_atomic.c",
+        "u_call_once.c",
+        "u_cpu_detect.c",
+        "u_debug.c",
+        "u_debug_memory.c",
+        "u_debug_stack_android.cpp",
+        "u_dl.c",
+        "u_dynarray.c",
+        "u_hash_table.c",
+        "u_idalloc.c",
+        "u_math.c",
+        "u_mm.c",
+        "u_printf.c",
+        "u_process.c",
+        "u_qsort.cpp",
+        "u_queue.c",
+        "u_range_remap.c",
+        "u_string.c",
+        "u_sync_provider.c",
+        "u_thread.c",
+        "u_vector.c",
+        "u_worklist.c",
+        "vl_zscan_data.c",
+        "vma.c",
+    ],
+    static_libs: [
+        "ps5radv_blake3",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_mesa_util_clflush",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "mesa_util_clflush_c_flags",
+        "ps5radv_no_override_init_args",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+    ],
+    srcs: [
+        "cache_ops_x86.c",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_mesa_util_clflushopt",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "mesa_util_clflushopt_c_flags",
+        "ps5radv_clflushopt_args",
+        "ps5radv_no_override_init_args",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+    ],
+    srcs: [
+        "cache_ops_x86_clflushopt.c",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_mesa_util_simd",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "mesa_util_simd_c_flags",
+        "ps5radv__trial_msvc",
+        "ps5radv_sse41_args",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+    ],
+    srcs: [
+        "streaming-load-memcpy.c",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_parson",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "parson_c_flags",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    srcs: [
+        "parson.c",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_xmlconfig",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "ps5radv_xmlconfig_c_flags",
+        "ps5radv_xmlconfig_cpp_flags",
+        "ps5radv__trial_msvc",
+        "ps5radv_c_xmlconfig_arg",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "ps5radv_driconf_static.h",
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+    ],
+    srcs: [
+        "xmlconfig.c",
+    ],
+    static_libs: [
+        "ps5radv_blake3",
+        "ps5radv_mesa_util",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+}

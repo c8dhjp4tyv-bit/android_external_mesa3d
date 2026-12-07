@@ -1,0 +1,57 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+filegroup {
+    name: "libradv_files_2",
+    srcs: [
+        "radv_meta_nir.c",
+        "radv_nir_apply_pipeline_layout.c",
+        "radv_nir_export_multiview.c",
+        "radv_nir_lower_abi.c",
+        "radv_nir_lower_call_abi.c",
+        "radv_nir_lower_cooperative_matrix.c",
+        "radv_nir_lower_fs_barycentric.c",
+        "radv_nir_lower_fs_intrinsics.c",
+        "radv_nir_lower_hit_attrib_derefs.c",
+        "radv_nir_lower_immediate_samplers.c",
+        "radv_nir_lower_intrinsics_early.c",
+        "radv_nir_lower_io.c",
+        "radv_nir_lower_primitive_shading_rate.c",
+        "radv_nir_lower_printf.c",
+        "radv_nir_lower_ray_queries.c",
+        "radv_nir_lower_view_index.c",
+        "radv_nir_lower_viewport_to_zero.c",
+        "radv_nir_lower_vs_inputs.c",
+        "radv_nir_opt_fs_builtins.c",
+        "radv_nir_opt_tid_function.c",
+        "radv_nir_remap_color_attachment.c",
+        "radv_nir_rt_common.c",
+        "radv_nir_rt_stage_common.c",
+        "radv_nir_rt_stage_cps.c",
+        "radv_nir_rt_stage_functions.c",
+        "radv_nir_rt_stage_monolithic.c",
+        "radv_nir_rt_traversal_shader.c",
+        "radv_nir_trim_fs_color_exports.c",
+    ],
+}
+
+cc_library_headers {
+    name: "inc_src_amd_vulkan_nir",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}

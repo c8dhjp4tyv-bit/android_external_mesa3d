@@ -42,3 +42,29 @@ cc_library_static {
         (default, default, default): [],
     }),
 }
+
+cc_defaults {
+    name: "mesa_util_c11_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_mesa_util_c11",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "mesa_util_c11_c_flags",
+        "ps5radv__trial_msvc",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "ps5radv_inc_util_c11",
+    ],
+    srcs: [
+        "time.c",
+    ],
+}

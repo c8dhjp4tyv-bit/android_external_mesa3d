@@ -50,3 +50,27 @@ cc_defaults {
         (default, default, default): [],
     }),
 }
+
+genrule {
+    name: "vulkan_api.def",
+    out: [
+        "vulkan_api.def",
+    ],
+    srcs: [
+        "vulkan_api.def.in",
+    ],
+    tools: [
+        "ps5radv_gen_vs_module_defs_py_binary",
+    ],
+    cmd: "$(location ps5radv_gen_vs_module_defs_py_binary) --in_file $(location " +
+        "vulkan_api.def.in) --out_file $(location vulkan_api.def) " +
+        "--compiler_abi other --compiler_id clang --cpu_family x86_64",
+}
+
+cc_defaults {
+    name: "ps5radv_vulkan_wsi_list",
+    vendor: true,
+    cflags: [
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+    ],
+}

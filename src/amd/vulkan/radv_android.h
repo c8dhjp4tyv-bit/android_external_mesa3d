@@ -40,6 +40,11 @@ VkResult radv_image_from_gralloc(VkDevice device_h, const VkImageCreateInfo *bas
                                  const VkNativeBufferANDROID *gralloc_info, const VkAllocationCallbacks *alloc,
                                  VkImage *out_image_h);
 
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+VkResult radv_android_get_wsi_memory(VkDevice device_h, const VkBindImageMemoryInfo *bind_info,
+                                     VkDeviceMemory *memory_h);
+#endif
+
 unsigned radv_ahb_format_for_vk_format(VkFormat vk_format);
 
 VkFormat radv_select_android_external_format(const void *next, VkFormat default_format);

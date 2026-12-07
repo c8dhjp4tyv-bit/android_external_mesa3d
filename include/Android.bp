@@ -33,3 +33,11 @@ cc_library_headers {
         (default, default, default): [],
     }),
 }
+
+cc_library_headers {
+    name: "ps5radv_inc_include",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}

@@ -51,3 +51,27 @@ python_binary_host {
         "pyyaml",
     ],
 }
+
+python_binary_host {
+    name: "ps5radv_gen_vs_module_defs_py_binary",
+    main: "gen_vs_module_defs.py",
+    srcs: [
+        "gen_vs_module_defs.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "ps5radv_git_sha1_py_binary",
+    main: "git_sha1_gen.py",
+    srcs: [
+        "git_sha1_gen.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}

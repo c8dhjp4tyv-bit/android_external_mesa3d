@@ -100,3 +100,69 @@ cc_library_static {
         default: [],
     }),
 }
+
+cc_defaults {
+    name: "ps5radv_isaspec_c_flags",
+    vendor: true,
+    cflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_isaspec_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_isaspec",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "ps5radv_isaspec_c_flags",
+        "ps5radv_isaspec_cpp_flags",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+    ],
+    srcs: [
+        "isaspec.c",
+    ],
+    static_libs: [
+        "ps5radv_blake3",
+        "ps5radv_mesa_util",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+}

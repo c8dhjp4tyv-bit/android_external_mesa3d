@@ -1353,6 +1353,14 @@ radv_destroy_image(struct radv_device *device, const VkAllocationCallbacks *pAll
       radv_free_memory(device, pAllocator, mem);
    }
 
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+   /* Deferred buffers are imported at bind time with the device allocator. */
+   if (image->vk.anb_memory != VK_NULL_HANDLE) {
+      VK_FROM_HANDLE(radv_device_memory, mem, image->vk.anb_memory);
+      radv_free_memory(device, &device->vk.alloc, mem);
+   }
+#endif
+
    for (uint32_t i = 0; i < ARRAY_SIZE(image->bindings); i++) {
       if (!image->bindings[i].addr)
          continue;
@@ -1482,6 +1490,16 @@ radv_image_create(VkDevice _device, const struct radv_image_create_info *create_
       }
    } else if (explicit_mod) {
       modifier = explicit_mod->drmFormatModifier;
+   }
+
+   if (vk_image_is_android_native_buffer_alias(&image->vk)) {
+      /* Capture the surface flags now; the gralloc layout arrives at bind time. */
+      VkImageCreateInfo layout_info = *pCreateInfo;
+      layout_info.tiling = image->vk.tiling = VK_IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT;
+      for (unsigned plane = 0; plane < plane_count; ++plane)
+         image->planes[plane].surface.flags = radv_get_surface_flags(device, image, plane, &layout_info, format);
+      *pImage = radv_image_to_handle(image);
+      return VK_SUCCESS;
    }
 
    for (unsigned plane = 0; plane < plane_count; ++plane) {
@@ -1845,8 +1863,19 @@ radv_BindImageMemory2(VkDevice _device, uint32_t bindInfoCount, const VkBindImag
       if (status)
          *status->pResult = VK_SUCCESS;
 
-      /* Ignore this struct on Android, we cannot access swapchain structures there. */
-#ifdef RADV_USE_WSI_PLATFORM
+#if defined(VK_USE_PLATFORM_ANDROID_KHR)
+      if (!mem) {
+         VkDeviceMemory memory_h;
+         VkResult result = radv_android_get_wsi_memory(_device, &pBindInfos[i], &memory_h);
+         if (result != VK_SUCCESS) {
+            if (status)
+               *status->pResult = result;
+            return result;
+         }
+         mem = radv_device_memory_from_handle(memory_h);
+         offset = 0;
+      }
+#elif defined(RADV_USE_WSI_PLATFORM)
       if (!mem) {
          const VkBindImageMemorySwapchainInfoKHR *swapchain_info =
             vk_find_struct_const(pBindInfos[i].pNext, BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR);

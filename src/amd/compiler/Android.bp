@@ -1,0 +1,241 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+python_binary_host {
+    name: "aco_builder_h_py_binary",
+    main: "aco_builder_h.py",
+    srcs: [
+        "aco_builder_h.py",
+        "aco_opcodes.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "aco_opcodes_cpp_py_binary",
+    main: "aco_opcodes_cpp.py",
+    srcs: [
+        "aco_opcodes.py",
+        "aco_opcodes_cpp.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "aco_opcodes_h_py_binary",
+    main: "aco_opcodes_h.py",
+    srcs: [
+        "aco_opcodes.py",
+        "aco_opcodes_h.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+genrule {
+    name: "aco_builder.h",
+    out: [
+        "src/amd/compiler/aco_builder.h",
+    ],
+    tools: [
+        "aco_builder_h_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/compiler",
+    ],
+    cmd: "$(location aco_builder_h_py_binary) > $(location " +
+        "src/amd/compiler/aco_builder.h)",
+}
+
+genrule {
+    name: "aco_opcodes.cpp",
+    out: [
+        "aco_opcodes.cpp",
+    ],
+    tools: [
+        "aco_opcodes_cpp_py_binary",
+    ],
+    cmd: "$(location aco_opcodes_cpp_py_binary) > $(location aco_opcodes.cpp)",
+}
+
+genrule {
+    name: "aco_opcodes.h",
+    out: [
+        "src/amd/compiler/aco_opcodes.h",
+    ],
+    tools: [
+        "aco_opcodes_h_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/compiler",
+    ],
+    cmd: "$(location aco_opcodes_h_py_binary) > $(location " +
+        "src/amd/compiler/aco_opcodes.h)",
+}
+
+cc_library_headers {
+    name: "inc_src_amd_compiler",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+cc_defaults {
+    name: "aco_c_flags",
+    vendor: true,
+    cflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "aco_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "cpp_args_aco",
+    vendor: true,
+    cppflags: [
+        "-Wshadow",
+        "-fno-exceptions",
+        "-fno-rtti",
+    ],
+    cflags: [
+        "-Wshadow",
+    ],
+}
+
+cc_library_static {
+    name: "aco",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "aco_c_flags",
+        "aco_cpp_flags",
+        "_trial_c",
+        "cpp_args_aco",
+        "ps5radv__trial_msvc",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "inc_amd",
+        "inc_amd_common",
+        "inc_src_amd_compiler_instruction_selection",
+        "ps5radv_inc_compiler",
+        "ps5radv_inc_include",
+        "ps5radv_inc_nir",
+        "ps5radv_inc_src",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "aco_builder.h",
+        "aco_opcodes.h",
+        "amd_cp_packets_gfx11.h",
+        "amd_cp_packets_gfx12.h",
+        "amdgfxregs_h",
+        "ps5radv_builtin_types.h",
+        "ps5radv_ir_expression_operation.h",
+        "ps5radv_nir_builder_opcodes.h",
+        "ps5radv_nir_intrinsics.h",
+        "ps5radv_nir_intrinsics_indices.h",
+        "ps5radv_nir_opcodes.h",
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+        "sid_tables_h",
+    ],
+    srcs: [
+        ":aco_opcodes.cpp",
+        ":libaco_files",
+        "aco_assembler.cpp",
+        "aco_dead_code_analysis.cpp",
+        "aco_dominance.cpp",
+        "aco_form_hard_clauses.cpp",
+        "aco_insert_NOPs.cpp",
+        "aco_insert_delay_alu.cpp",
+        "aco_insert_exec_mask.cpp",
+        "aco_insert_fp_mode.cpp",
+        "aco_insert_waitcnt.cpp",
+        "aco_interface.cpp",
+        "aco_ir.cpp",
+        "aco_live_var_analysis.cpp",
+        "aco_lower_branches.cpp",
+        "aco_lower_phis.cpp",
+        "aco_lower_subdword.cpp",
+        "aco_lower_to_cssa.cpp",
+        "aco_lower_to_hw_instr.cpp",
+        "aco_opt_value_numbering.cpp",
+        "aco_optimizer.cpp",
+        "aco_optimizer_postRA.cpp",
+        "aco_print_asm.cpp",
+        "aco_print_ir.cpp",
+        "aco_reduce_assign.cpp",
+        "aco_register_allocation.cpp",
+        "aco_reindex_ssa.cpp",
+        "aco_repair_ssa.cpp",
+        "aco_scheduler.cpp",
+        "aco_scheduler_ilp.cpp",
+        "aco_spill.cpp",
+        "aco_spill_preserved.cpp",
+        "aco_ssa_elimination.cpp",
+        "aco_statistics.cpp",
+        "aco_validate.cpp",
+    ],
+    static_libs: [
+        "ps5radv_blake3",
+        "ps5radv_mesa_util",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+}

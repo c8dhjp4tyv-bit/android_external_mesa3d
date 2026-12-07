@@ -112,3 +112,120 @@ cc_library_static {
         "shader_enums.c",
     ],
 }
+
+python_binary_host {
+    name: "ps5radv_builtin_types_c_py_binary",
+    main: "builtin_types_c.py",
+    srcs: [
+        "builtin_types.py",
+        "builtin_types_c.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+python_binary_host {
+    name: "ps5radv_builtin_types_h_py_binary",
+    main: "builtin_types_h.py",
+    srcs: [
+        "builtin_types.py",
+        "builtin_types_h.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}
+
+genrule {
+    name: "ps5radv_builtin_types.c",
+    out: [
+        "builtin_types.c",
+    ],
+    tools: [
+        "ps5radv_builtin_types_c_py_binary",
+    ],
+    cmd: "$(location ps5radv_builtin_types_c_py_binary) $(location " +
+        "builtin_types.c)",
+}
+
+genrule {
+    name: "ps5radv_builtin_types.h",
+    out: [
+        "src/compiler/builtin_types.h",
+    ],
+    srcs: [
+        ":ps5radv_u_format_gen.h",
+    ],
+    tools: [
+        "ps5radv_builtin_types_h_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/compiler",
+    ],
+    cmd: "$(location ps5radv_builtin_types_h_py_binary) $(location " +
+        "src/compiler/builtin_types.h)",
+}
+
+genrule {
+    name: "ps5radv_ir_expression_operation.h",
+    out: [
+        "src/compiler/ir_expression_operation.h",
+    ],
+    tools: [
+        "ps5radv_ir_expression_operation_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/compiler",
+    ],
+    cmd: "$(location ps5radv_ir_expression_operation_py_binary) enum > " +
+        "$(location src/compiler/ir_expression_operation.h)",
+}
+
+cc_library_headers {
+    name: "ps5radv_inc_compiler",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+cc_defaults {
+    name: "compiler_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_compiler",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "compiler_c_flags",
+        "ps5radv__trial_msvc",
+        "ps5radv_no_override_init_args",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "ps5radv_inc_compiler",
+        "ps5radv_inc_include",
+        "ps5radv_inc_src",
+    ],
+    generated_headers: [
+        "ps5radv_builtin_types.h",
+        "ps5radv_ir_expression_operation.h",
+        "ps5radv_u_format_gen.h",
+    ],
+    srcs: [
+        ":ps5radv_builtin_types.c",
+        "glsl_types.c",
+        "shader_enums.c",
+    ],
+}

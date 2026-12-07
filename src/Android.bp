@@ -51,3 +51,42 @@ cc_library_headers {
         ".",
     ],
 }
+
+genrule {
+    name: "ps5radv_git_sha1.h",
+    out: [
+        "src/git_sha1.h",
+    ],
+    tools: [
+        "ps5radv_git_sha1_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+    ],
+    cmd: "$(location ps5radv_git_sha1_py_binary) --output $(location " +
+        "src/git_sha1.h)",
+}
+
+cc_library_headers {
+    name: "ps5radv_inc_src",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+cc_library_headers {
+    name: "ps5radv_inc_util",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+cc_library_headers {
+    name: "ps5radv_inc_util_c11",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}

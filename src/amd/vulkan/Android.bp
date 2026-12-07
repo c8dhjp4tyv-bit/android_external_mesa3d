@@ -1,0 +1,284 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+genrule {
+    name: "radeon_devenv_icd",
+    out: [
+        "radeon_devenv_icd.x86_64.json",
+    ],
+    srcs: [
+        ":vk_api_xml",
+    ],
+    tools: [
+        "ps5radv_vk_icd_py_binary",
+    ],
+    cmd: "$(location ps5radv_vk_icd_py_binary) --api-version 1.4 --xml " +
+        "$(location :vk_api_xml) --sizeof-pointer 8 --icd-lib-path $(genDir) " +
+        "--icd-filename libvulkan_radeon.so --out $(location " +
+        "radeon_devenv_icd.x86_64.json)",
+}
+
+genrule {
+    name: "radv_entrypoints_headers",
+    out: [
+        "src/amd/vulkan/radv_entrypoints.h",
+    ],
+    srcs: [
+        ":vk_api_xml",
+    ],
+    tools: [
+        "ps5radv_vk_entrypoints_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/amd",
+        "src/amd/vulkan",
+    ],
+    cmd: "$(location ps5radv_vk_entrypoints_py_binary) --xml $(location " +
+        ":vk_api_xml) --proto --weak --out-h $(location " +
+        "src/amd/vulkan/radv_entrypoints.h) --out-c " +
+        "$(genDir)/src/amd/vulkan/radv_entrypoints.c --beta false --prefix radv " +
+        "--device-prefix sqtt --device-prefix rra --device-prefix rmv " +
+        "--device-prefix ctx_roll --device-prefix annotate",
+}
+
+genrule {
+    name: "radv_entrypoints_impl",
+    out: [
+        "src/amd/vulkan/radv_entrypoints.c",
+    ],
+    srcs: [
+        ":vk_api_xml",
+    ],
+    tools: [
+        "ps5radv_vk_entrypoints_py_binary",
+    ],
+    cmd: "$(location ps5radv_vk_entrypoints_py_binary) --xml $(location " +
+        ":vk_api_xml) --proto --weak --out-h " +
+        "$(genDir)/src/amd/vulkan/radv_entrypoints.h --out-c $(location " +
+        "src/amd/vulkan/radv_entrypoints.c) --beta false --prefix radv " +
+        "--device-prefix sqtt --device-prefix rra --device-prefix rmv " +
+        "--device-prefix ctx_roll --device-prefix annotate",
+}
+
+cc_defaults {
+    name: "vulkan_radeon_c_flags",
+    vendor: true,
+    cflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "vulkan_radeon_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_shared {
+    name: "vulkan.radv",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "vulkan_radeon_c_flags",
+        "vulkan_radeon_cpp_flags",
+        "_trial_c",
+        "cpp_args_aco",
+        "ld_args_build_id",
+        "ps5radv__trial_msvc",
+        "ps5radv_ld_args_bsymbolic",
+        "ps5radv_ld_args_gc_sections",
+        "ps5radv_no_override_init_args",
+        "ps5radv_vulkan_wsi_list",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "inc_amd",
+        "inc_amd_common",
+        "inc_src_amd_compiler",
+        "inc_src_amd_vulkan_bvh",
+        "inc_src_amd_vulkan_meta",
+        "inc_src_amd_vulkan_nir",
+        "inc_src_amd_vulkan_winsys_amdgpu",
+        "inc_virtio_gpu",
+        "ps5radv_inc_compiler",
+        "ps5radv_inc_include",
+        "ps5radv_inc_nir",
+        "ps5radv_inc_src",
+        "ps5radv_inc_src_vulkan_runtime",
+        "ps5radv_inc_src_vulkan_util",
+        "ps5radv_inc_src_vulkan_wsi",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "aco_builder.h",
+        "aco_opcodes.h",
+        "amd_cp_packets_gfx11.h",
+        "amd_cp_packets_gfx12.h",
+        "amdgfxregs_h",
+        "copy.spv.h",
+        "copy_blas_addrs_gfx12.spv.h",
+        "encode.spv.h",
+        "encode_gfx12.spv.h",
+        "encode_triangles_gfx12.spv.h",
+        "fill.comp.spv.h",
+        "header.spv.h",
+        "histogram.comp.spv.h",
+        "init.comp.spv.h",
+        "prefix.comp.spv.h",
+        "ps5radv_builtin_types.h",
+        "ps5radv_git_sha1.h",
+        "ps5radv_ir_expression_operation.h",
+        "ps5radv_nir_builder_opcodes.h",
+        "ps5radv_nir_intrinsics.h",
+        "ps5radv_nir_intrinsics_indices.h",
+        "ps5radv_nir_opcodes.h",
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+        "ps5radv_vk_struct_type_cast",
+        "radv_entrypoints_headers",
+        "radv_leaf.spv.h",
+        "scatter_0_even.comp.spv.h",
+        "scatter_0_odd.comp.spv.h",
+        "scatter_1_even.comp.spv.h",
+        "scatter_1_odd.comp.spv.h",
+        "sid_tables_h",
+        "ps5radv_spirv_info_headers",
+        "update.spv.h",
+        "update_gfx12.spv.h",
+        "ps5radv_vk_cmd_enqueue_entrypoints_headers",
+        "ps5radv_vk_cmd_queue_headers",
+        "ps5radv_vk_common_entrypoints_headers",
+        "ps5radv_vk_dispatch_table_headers",
+        "ps5radv_vk_enum_to_str_headers",
+        "ps5radv_vk_extensions_headers",
+        "ps5radv_vk_physical_device_features_headers",
+        "ps5radv_vk_physical_device_properties_headers",
+        "ps5radv_wsi_entrypoints_headers",
+    ],
+    srcs: [
+        ":libradv_files",
+        ":libradv_files_1",
+        ":libradv_files_2",
+        ":libradv_files_3",
+        ":radv_annotate",
+        ":radv_entrypoints_impl",
+        "radv_acceleration_structure.c",
+        "radv_android.c",
+        "radv_buffer.c",
+        "radv_buffer_view.c",
+        "radv_cmd_buffer.c",
+        "radv_cp_dma.c",
+        "radv_cp_reg_shadowing.c",
+        "radv_cs.c",
+        "radv_debug.c",
+        "radv_debug_nir.c",
+        "radv_descriptor_pool.c",
+        "radv_descriptor_set.c",
+        "radv_descriptor_update_template.c",
+        "radv_descriptors.c",
+        "radv_device.c",
+        "radv_device_memory.c",
+        "radv_dgc.c",
+        "radv_event.c",
+        "radv_formats.c",
+        "radv_host_image_copy.c",
+        "radv_image.c",
+        "radv_image_view.c",
+        "radv_instance.c",
+        "radv_perfcounter.c",
+        "radv_physical_device.c",
+        "radv_pipeline.c",
+        "radv_pipeline_binary.c",
+        "radv_pipeline_cache.c",
+        "radv_pipeline_compute.c",
+        "radv_pipeline_graphics.c",
+        "radv_pipeline_layout.c",
+        "radv_pipeline_rt.c",
+        "radv_query.c",
+        "radv_queue.c",
+        "radv_rmv.c",
+        "radv_rra.c",
+        "radv_rra_gfx10_3.c",
+        "radv_rra_gfx12.c",
+        "radv_sampler.c",
+        "radv_sdma.c",
+        "radv_shader.c",
+        "radv_shader_args.c",
+        "radv_shader_info.c",
+        "radv_shader_object.c",
+        "radv_spm.c",
+        "radv_sqtt.c",
+        "radv_video.c",
+        "radv_video_enc.c",
+        "radv_wsi.c",
+    ],
+    static_libs: [
+        "aco",
+        "addrlib",
+        "amd_common",
+        "ps5radv__mesa_u_gralloc",
+        "ps5radv_blake3",
+        "ps5radv_compiler",
+        "ps5radv_mesa_util",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+        "ps5radv_nir",
+        "ps5radv_vtn",
+        "ps5radv_vulkan_instance",
+        "ps5radv_vulkan_lite_runtime",
+        "ps5radv_vulkan_runtime",
+        "ps5radv_vulkan_util",
+        "ps5radv_vulkan_wsi",
+        "ps5radv_xmlconfig",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libdrm_amdgpu",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+    whole_static_libs: [
+        "ps5radv_vulkan_instance",
+        "ps5radv_vulkan_lite_runtime",
+        "ps5radv_vulkan_runtime",
+        "ps5radv_vulkan_wsi",
+    ],
+    target: {
+        android: {
+            relative_install_path: "hw",
+        },
+    },
+}

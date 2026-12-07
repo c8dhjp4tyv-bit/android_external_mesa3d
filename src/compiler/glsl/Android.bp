@@ -39,3 +39,15 @@ python_binary_host {
         "pyyaml",
     ],
 }
+
+python_binary_host {
+    name: "ps5radv_ir_expression_operation_py_binary",
+    main: "ir_expression_operation.py",
+    srcs: [
+        "ir_expression_operation.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}

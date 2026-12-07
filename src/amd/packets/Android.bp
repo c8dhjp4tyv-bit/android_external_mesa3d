@@ -1,0 +1,55 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+filegroup {
+    name: "cp_pm4_table_data_gfx11_json",
+    srcs: [
+        "cp_pm4_table_data_gfx11.json",
+    ],
+}
+
+filegroup {
+    name: "cp_pm4_table_data_gfx12_json",
+    srcs: [
+        "cp_pm4_table_data_gfx12.json",
+    ],
+}
+
+filegroup {
+    name: "pm4_it_opcodes_gfx11_h",
+    srcs: [
+        "pm4_it_opcodes_gfx11.h",
+    ],
+}
+
+filegroup {
+    name: "pm4_it_opcodes_gfx12_h",
+    srcs: [
+        "pm4_it_opcodes_gfx12.h",
+    ],
+}
+
+python_binary_host {
+    name: "parse_cp_pm4_table_data_json_py_binary",
+    main: "parse_cp_pm4_table_data_json.py",
+    srcs: [
+        "parse_cp_pm4_table_data_json.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}

@@ -27,3 +27,11 @@ filegroup {
         "vk_rmv_exporter.c",
     ],
 }
+
+filegroup {
+    name: "vulkan_lite_runtime_files",
+    srcs: [
+        "vk_rmv_common.c",
+        "vk_rmv_exporter.c",
+    ],
+}

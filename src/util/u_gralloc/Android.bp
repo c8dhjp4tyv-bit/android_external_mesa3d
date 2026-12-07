@@ -52,3 +52,42 @@ cc_library_static {
         default: [],
     }),
 }
+
+cc_defaults {
+    name: "_mesa_u_gralloc_c_flags",
+    vendor: true,
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv__mesa_u_gralloc",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "_mesa_u_gralloc_c_flags",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "ps5radv_inc_include",
+        "ps5radv_inc_util",
+    ],
+    srcs: [
+        "u_gralloc.c",
+        "u_gralloc_cros_api.c",
+        "u_gralloc_fallback.c",
+        "u_gralloc_internal.c",
+        "u_gralloc_libdrm.c",
+        "u_gralloc_qcom.c",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+    ],
+}

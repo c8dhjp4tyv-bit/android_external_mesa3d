@@ -254,3 +254,11 @@ cc_library_headers {
         ".",
     ],
 }
+
+cc_library_headers {
+    name: "inc_src_vulkan_runtime_radix_sort_shaders",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}

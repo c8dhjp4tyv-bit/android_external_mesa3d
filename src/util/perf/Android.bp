@@ -63,3 +63,18 @@ cc_library_headers {
         ".",
     ],
 }
+
+filegroup {
+    name: "files_mesa_util",
+    srcs: [
+        "u_trace.c",
+    ],
+}
+
+cc_library_headers {
+    name: "inc_src_util_perf",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}

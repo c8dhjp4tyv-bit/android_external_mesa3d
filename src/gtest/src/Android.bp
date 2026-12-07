@@ -27,3 +27,11 @@ filegroup {
         "gtest_main.cc",
     ],
 }
+
+filegroup {
+    name: "ps5radv_gtest_fg",
+    srcs: [
+        "gtest-all.cc",
+        "gtest_main.cc",
+    ],
+}

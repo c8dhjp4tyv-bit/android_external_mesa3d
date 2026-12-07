@@ -174,3 +174,136 @@ cc_library_static {
         default: [],
     }),
 }
+
+genrule {
+    name: "ps5radv_wsi_entrypoints_headers",
+    out: [
+        "src/vulkan/wsi/wsi_common_entrypoints.h",
+    ],
+    srcs: [
+        ":vk_api_xml",
+    ],
+    tools: [
+        "ps5radv_vk_entrypoints_py_binary",
+    ],
+    export_include_dirs: [
+        "src",
+        "src/vulkan",
+        "src/vulkan/wsi",
+    ],
+    cmd: "$(location ps5radv_vk_entrypoints_py_binary) --xml $(location " +
+        ":vk_api_xml) --proto --weak --out-h $(location " +
+        "src/vulkan/wsi/wsi_common_entrypoints.h) --out-c " +
+        "$(genDir)/src/vulkan/wsi/wsi_common_entrypoints.c --prefix wsi --beta " +
+        "false",
+}
+
+genrule {
+    name: "ps5radv_wsi_entrypoints_impl",
+    out: [
+        "src/vulkan/wsi/wsi_common_entrypoints.c",
+    ],
+    srcs: [
+        ":vk_api_xml",
+    ],
+    tools: [
+        "ps5radv_vk_entrypoints_py_binary",
+    ],
+    cmd: "$(location ps5radv_vk_entrypoints_py_binary) --xml $(location " +
+        ":vk_api_xml) --proto --weak --out-h " +
+        "$(genDir)/src/vulkan/wsi/wsi_common_entrypoints.h --out-c $(location " +
+        "src/vulkan/wsi/wsi_common_entrypoints.c) --prefix wsi --beta false",
+}
+
+cc_library_headers {
+    name: "ps5radv_inc_src_vulkan_wsi",
+    vendor: true,
+    export_include_dirs: [
+        ".",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_vulkan_wsi_c_flags",
+    vendor: true,
+    cflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "ps5radv_vulkan_wsi_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-DXXH_FORCE_ALIGN_CHECK=0",
+        "-DXXH_FORCE_MEMORY_ACCESS=0",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_vulkan_wsi",
+    c_std: "c11",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "ps5radv_vulkan_wsi_c_flags",
+        "ps5radv_vulkan_wsi_cpp_flags",
+        "ps5radv_vulkan_wsi_list",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "ps5radv_inc_include",
+        "ps5radv_inc_src",
+        "ps5radv_inc_src_vulkan_runtime",
+        "ps5radv_inc_src_vulkan_util",
+        "ps5radv_inc_util",
+        "ps5radv_inc_util_c11",
+    ],
+    generated_headers: [
+        "ps5radv_shader_stats.h",
+        "ps5radv_u_format_gen.h",
+        "ps5radv_vk_struct_type_cast",
+        "ps5radv_spirv_info_headers",
+        "ps5radv_vk_cmd_enqueue_entrypoints_headers",
+        "ps5radv_vk_cmd_queue_headers",
+        "ps5radv_vk_common_entrypoints_headers",
+        "ps5radv_vk_dispatch_table_headers",
+        "ps5radv_vk_enum_to_str_headers",
+        "ps5radv_vk_extensions_headers",
+        "ps5radv_vk_physical_device_features_headers",
+        "ps5radv_vk_physical_device_properties_headers",
+        "ps5radv_wsi_entrypoints_headers",
+    ],
+    srcs: [
+        ":ps5radv_wsi_entrypoints_impl",
+        "wsi_common.c",
+        "wsi_common_drm.c",
+        "wsi_common_headless.c",
+    ],
+    static_libs: [
+        "ps5radv_blake3",
+        "ps5radv_mesa_util",
+        "ps5radv_mesa_util_c11",
+        "ps5radv_mesa_util_clflush",
+        "ps5radv_mesa_util_clflushopt",
+        "ps5radv_mesa_util_simd",
+        "ps5radv_xmlconfig",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libzstd",
+    ],
+}

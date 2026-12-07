@@ -1,0 +1,147 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+filegroup {
+    name: "gfx10-rsrc_json",
+    srcs: [
+        "gfx10-rsrc.json",
+    ],
+}
+
+filegroup {
+    name: "gfx103_json",
+    srcs: [
+        "gfx103.json",
+    ],
+}
+
+filegroup {
+    name: "gfx10_json",
+    srcs: [
+        "gfx10.json",
+    ],
+}
+
+filegroup {
+    name: "gfx11-rsrc_json",
+    srcs: [
+        "gfx11-rsrc.json",
+    ],
+}
+
+filegroup {
+    name: "gfx115_json",
+    srcs: [
+        "gfx115.json",
+    ],
+}
+
+filegroup {
+    name: "gfx11_json",
+    srcs: [
+        "gfx11.json",
+    ],
+}
+
+filegroup {
+    name: "gfx12-rsrc_json",
+    srcs: [
+        "gfx12-rsrc.json",
+    ],
+}
+
+filegroup {
+    name: "gfx12_json",
+    srcs: [
+        "gfx12.json",
+    ],
+}
+
+filegroup {
+    name: "gfx6_json",
+    srcs: [
+        "gfx6.json",
+    ],
+}
+
+filegroup {
+    name: "gfx7_json",
+    srcs: [
+        "gfx7.json",
+    ],
+}
+
+filegroup {
+    name: "gfx81_json",
+    srcs: [
+        "gfx81.json",
+    ],
+}
+
+filegroup {
+    name: "gfx8_json",
+    srcs: [
+        "gfx8.json",
+    ],
+}
+
+filegroup {
+    name: "gfx940_json",
+    srcs: [
+        "gfx940.json",
+    ],
+}
+
+filegroup {
+    name: "gfx9_json",
+    srcs: [
+        "gfx9.json",
+    ],
+}
+
+filegroup {
+    name: "pkt3_json",
+    srcs: [
+        "pkt3.json",
+    ],
+}
+
+filegroup {
+    name: "registers-manually-defined_json",
+    srcs: [
+        "registers-manually-defined.json",
+    ],
+}
+
+filegroup {
+    name: "registers_egdb.py",
+    srcs: [
+        "regdb.py",
+    ],
+}
+
+python_binary_host {
+    name: "makeregheader_py_binary",
+    main: "makeregheader.py",
+    srcs: [
+        "makeregheader.py",
+        "regdb.py",
+    ],
+    libs: [
+        "mako",
+        "pyyaml",
+    ],
+}

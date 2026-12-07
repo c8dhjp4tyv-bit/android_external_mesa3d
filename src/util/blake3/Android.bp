@@ -70,3 +70,32 @@ cc_library_static {
         default: [],
     }),
 }
+
+cc_defaults {
+    name: "ps5radv_blake3_c_flags",
+    vendor: true,
+    cflags: [
+        "-Wno-error",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_library_static {
+    name: "ps5radv_blake3",
+    c_std: "c11",
+    vendor: true,
+    defaults: [
+        "ps5radv_blake3_c_flags",
+        "mesa3d_ps5_radv_c_link_args",
+        "mesa3d_ps5_radv_c_project_args",
+    ],
+    srcs: [
+        "blake3.c",
+        "blake3_avx2_x86-64_unix.S",
+        "blake3_avx512_x86-64_unix.S",
+        "blake3_dispatch.c",
+        "blake3_portable.c",
+        "blake3_sse2_x86-64_unix.S",
+        "blake3_sse41_x86-64_unix.S",
+    ],
+}

@@ -1,0 +1,96 @@
+/*
+ * Copyright (C) 2025-2026 The Magma GPU Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Generated via meson convert. Submit patches here:
+ *   https://github.com/mesonbuild/meson
+ *
+ * Do not hand-edit.
+ *
+ */
+
+package {
+    // See: http://go/android-license-faq
+    default_applicable_licenses: ["external_mesa3d_license"],
+}
+
+cc_library_headers {
+    name: "inc_src_amd_addrlib",
+    vendor: true,
+    export_include_dirs: [
+        "inc",
+        "src",
+        "src/chip/gfx10",
+        "src/chip/gfx11",
+        "src/chip/gfx12",
+        "src/chip/gfx9",
+        "src/chip/r800",
+        "src/core",
+    ],
+}
+
+cc_defaults {
+    name: "addrlib_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "cpp_args_addrlib",
+    vendor: true,
+    cppflags: [
+        "-DADDR_FASTCALL=",
+        "-DDEBUG=1",
+        "-DLITTLEENDIAN_CPU",
+        "-Wno-self-assign",
+        "-Wno-uninitialized",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-local-typedefs",
+        "-Wno-unused-variable",
+    ],
+    cflags: [
+        "-DADDR_FASTCALL=",
+    ],
+}
+
+cc_library_static {
+    name: "addrlib",
+    cpp_std: "c++17",
+    vendor: true,
+    defaults: [
+        "addrlib_cpp_flags",
+        "cpp_args_addrlib",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
+    ],
+    header_libs: [
+        "inc_amd_common",
+        "inc_src_amd_addrlib",
+        "inc_src_amd_addrlib_inc",
+        "inc_src_amd_addrlib_src",
+        "inc_src_amd_addrlib_src_chip_gfx10",
+        "inc_src_amd_addrlib_src_chip_gfx11",
+        "inc_src_amd_addrlib_src_chip_gfx12",
+        "inc_src_amd_addrlib_src_chip_gfx9",
+        "inc_src_amd_addrlib_src_chip_r800",
+        "inc_src_amd_addrlib_src_core",
+        "inc_src_amd_addrlib_src_gfx10",
+        "inc_src_amd_addrlib_src_gfx11",
+        "inc_src_amd_addrlib_src_gfx12",
+        "inc_src_amd_addrlib_src_gfx9",
+        "inc_src_amd_addrlib_src_r800",
+        "ps5radv_inc_include",
+        "ps5radv_inc_src",
+    ],
+    srcs: [
+        ":files_addrlib",
+        ":files_addrlib_1",
+        ":files_addrlib_2",
+        ":files_addrlib_3",
+        ":files_addrlib_4",
+        ":files_addrlib_5",
+        ":files_addrlib_6",
+    ],
+}
