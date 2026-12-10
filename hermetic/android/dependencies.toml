@@ -9,6 +9,7 @@ libdrm_amdgpu = [{ target_name = "libdrm_amdgpu" }]
 zlib = [{ target_name = "libz" }]
 expat = [{ target_name = "libexpat" }]
 libzstd = [{ target_name = "libzstd" }]
+ui = [{ target_name = "libui" }]
 zstd = [{ target_name = "libzstd" }]
 
 [header_libraries]

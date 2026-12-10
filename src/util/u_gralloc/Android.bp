@@ -61,14 +61,35 @@ cc_defaults {
     ],
 }
 
+cc_defaults {
+    name: "_mesa_u_gralloc_cpp_flags",
+    vendor: true,
+    cppflags: [
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_defaults {
+    name: "c_args_for_u_gralloc",
+    vendor: true,
+    cflags: [
+        "-DUSE_IMAPPER4_METADATA_API",
+    ],
+}
+
 cc_library_static {
     name: "ps5radv__mesa_u_gralloc",
     c_std: "c11",
+    cpp_std: "c++17",
     vendor: true,
     defaults: [
         "_mesa_u_gralloc_c_flags",
+        "_mesa_u_gralloc_cpp_flags",
+        "c_args_for_u_gralloc",
         "mesa3d_ps5_radv_c_link_args",
         "mesa3d_ps5_radv_c_project_args",
+        "mesa3d_ps5_radv_cpp_link_args",
+        "mesa3d_ps5_radv_cpp_project_args",
     ],
     header_libs: [
         "hwvulkan_headers",
@@ -79,6 +100,7 @@ cc_library_static {
         "u_gralloc.c",
         "u_gralloc_cros_api.c",
         "u_gralloc_fallback.c",
+        "u_gralloc_imapper5_api.cpp",
         "u_gralloc_internal.c",
         "u_gralloc_libdrm.c",
         "u_gralloc_qcom.c",
@@ -89,5 +111,6 @@ cc_library_static {
         "liblog",
         "libnativewindow",
         "libsync",
+        "libui",
     ],
 }
