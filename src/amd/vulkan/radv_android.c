@@ -216,6 +216,7 @@ radv_prospero_is_yuv_ahb(const struct AHardwareBuffer *buffer)
    AHardwareBuffer_Desc desc;
    AHardwareBuffer_describe(buffer, &desc);
    return desc.format == AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420 ||
+          desc.format == AHARDWAREBUFFER_FORMAT_YCbCr_P010 ||
           desc.format == HAL_PIXEL_FORMAT_YV12;
 }
 #endif
