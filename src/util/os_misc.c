@@ -190,7 +190,12 @@ os_get_android_option(const char *name)
    }
 
    /* prefixes to search sorted by preference */
+#if defined(PROSPERO_RADV_VIDEO_TEST) && PROSPERO_RADV_VIDEO_TEST
+   /* The PS5 Android product labels vendor.mesa.*, not bare mesa.*. */
+   const char *prefices[] = { "debug.", "vendor." };
+#else
    const char *prefices[] = { "debug.", "vendor.", "" };
+#endif
    char full_key[PROPERTY_KEY_MAX];
    int len = 0;
    for (int i = 0; i < ARRAY_SIZE(prefices); i++) {
